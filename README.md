@@ -1,4 +1,4 @@
-How many people live in the average US household, every year since 1947 plus 1940, and how many households have one, two or more people since 1960, from the Census Bureau. The average fell from 3.67 people in 1940 to 2.47 in 2026; one-person households rose from 13% of all households in 1960 to 30%.
+The average US household has shrunk from 3.7 people in 1940 to 2.5 in 2026, the smallest on record, and three in ten households are now one person living alone, up from 13% in 1960. People per household every year since 1947 plus 1940, and households by size (one, two or more people) since 1960, from the Census Bureau.
 
 Updated annually (see Upkeep).
 
