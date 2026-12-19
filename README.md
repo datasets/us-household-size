@@ -1,4 +1,4 @@
-The average US household has shrunk from 3.7 people in 1940 to 2.5 in 2026, the smallest on record, and three in ten households are now one person living alone, up from 13% in 1960. People per household every year since 1947 plus 1940, and households by size (one, two or more people) since 1960, from the Census Bureau.
+The average US household has shrunk from 3.7 people in 1940 to 2.5 in 2026, and three in ten households are now one person living alone, up from 13% in 1960. People per household every year since 1947 plus 1940, and households by size (one, two or more people) since 1960, from the Census Bureau.
 
 Updated annually (see Upkeep).
 
