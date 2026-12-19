@@ -1,0 +1,219 @@
+{
+  "name": "us-household-size",
+  "title": "US household size since 1940",
+  "description": "How many people live in the average US household, every year since 1947 plus 1940, and how many households have one, two or more people since 1960, from the Census Bureau. The average fell from 3.67 people in 1940 to 2.47 in 2026; one-person households rose from 13% of all households in 1960 to 30%.",
+  "keywords": [
+    "household size",
+    "living alone",
+    "one-person households",
+    "us census",
+    "current population survey",
+    "families"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US Census Bureau.",
+      "path": "https://www.census.gov/about/policies/open-gov/open-data.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau, Historical Households Tables HH-6 (Average population per household and family, 1940 to present) and HH-4 (Households by size, 1960 to present), from the Decennial Census 1940 and the Current Population Survey ASEC",
+      "path": "https://www.census.gov/data/tables/time-series/demo/families/households.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "households": {
+          "minRows": 80,
+          "key": [
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/us-household-size.csv",
+      "name": "households",
+      "title": "US households, average size and households by number of people, 1940 and 1947 to 2026",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Survey year (CPS ASEC, March; 1940 is the decennial census)."
+          },
+          {
+            "name": "households_thousands",
+            "type": "integer",
+            "description": "All households, thousands.",
+            "unit": "thousand households"
+          },
+          {
+            "name": "people_per_household",
+            "type": "number",
+            "description": "Average number of people per household."
+          },
+          {
+            "name": "under_18_per_household",
+            "type": "number",
+            "description": "Average number of people under 18 per household (blank where not available)."
+          },
+          {
+            "name": "adults_per_household",
+            "type": "number",
+            "description": "Average number of people aged 18 and over per household (blank where not available)."
+          },
+          {
+            "name": "family_households_thousands",
+            "type": "integer",
+            "description": "Family households (householder plus at least one relative), thousands.",
+            "unit": "thousand households"
+          },
+          {
+            "name": "people_per_family",
+            "type": "number",
+            "description": "Average number of people per family."
+          },
+          {
+            "name": "one_person_households_thousands",
+            "type": "integer",
+            "description": "Households with one person, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "two_person_households_thousands",
+            "type": "integer",
+            "description": "Households with two people, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "three_person_households_thousands",
+            "type": "integer",
+            "description": "Households with three people, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "four_person_households_thousands",
+            "type": "integer",
+            "description": "Households with four people, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "five_person_households_thousands",
+            "type": "integer",
+            "description": "Households with five people, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "six_person_households_thousands",
+            "type": "integer",
+            "description": "Households with six people, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "seven_plus_person_households_thousands",
+            "type": "integer",
+            "description": "Households with seven or more people, thousands (from 1960).",
+            "unit": "thousand households"
+          },
+          {
+            "name": "one_person_share_pct",
+            "type": "number",
+            "description": "One-person households as a percent of all households (computed here; from 1960).",
+            "unit": "percent"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Census flag for the year: revised (later census population controls), 2014 CPS redesign, or a change in the population estimates method."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "size",
+      "title": "The average US household shrank from 3.7 people in 1940 to 2.5 in 2026",
+      "description": "Average number of people per household, 1940 and 1947-2026 (no data for 1941-46; Census Bureau, Decennial Census 1940 and Current Population Survey).",
+      "resources": [
+        "households"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.people_per_household)",
+            "as": "p"
+          },
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "color": "#2563eb",
+          "point": {
+            "size": 14,
+            "color": "#2563eb"
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "p",
+            "type": "quantitative",
+            "title": "People per household",
+            "scale": {
+              "domain": [
+                0,
+                4
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "y",
+              "title": "Year"
+            },
+            {
+              "field": "p",
+              "title": "People per household",
+              "format": ".2f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
