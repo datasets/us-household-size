@@ -165,7 +165,7 @@
             "as": "p"
           },
           {
-            "calculate": "toNumber(datum.year)",
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
             "as": "y"
           }
         ],
