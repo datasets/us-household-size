@@ -7,7 +7,7 @@ Updated annually (see Upkeep).
 - **Smaller every decade.** The average household had 3.67 people in 1940, 3.33 in 1960, 2.63 in 1990 and 2.47 in 2026, the lowest on record.
 - **Living alone.** 40.5 million households in 2026 were one person living alone, 30% of the 137 million total, against 6.9 million (13%) in 1960.
 - **Big households have become rare.** Households of five or more people were 23% of the total in 1960 and 8.5% in 2026.
-- **Mostly fewer children.** Adults per household fell a little (2.12 in 1960, 1.94 in 2026); children under 18 per household fell from 1.21 to 0.53.
+- **Fewer children, and fewer adults too.** Since 1940 the average household has lost about 0.6 of a child and 0.6 of an adult: children under 18 fell from 1.14 to 0.53, adults from 2.53 to 1.94. Most of the fall in adults came before 1960; since then it has been mostly fewer children (1.21 in 1960).
 
 ## Data
 
